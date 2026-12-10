@@ -109,7 +109,13 @@ pub fn inspect_apk(path: impl AsRef<Path>) -> Result<ApkMetadata, ApkParseError>
     let display_name = manifest
         .app_label
         .filter(|l| !l.starts_with('@'))
-        .unwrap_or_else(|| humanize_package_name(&manifest.package_name));
+        .unwrap_or_else(|| {
+            path.file_stem()
+                .and_then(|s| s.to_str())
+                .filter(|s| !s.is_empty())
+                .map(str::to_string)
+                .unwrap_or_else(|| humanize_package_name(&manifest.package_name))
+        });
 
     Ok(ApkMetadata {
         file_path: path.to_path_buf(),

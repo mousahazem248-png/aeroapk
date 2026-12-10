@@ -3,7 +3,7 @@ use std::path::Path;
 use async_trait::async_trait;
 use tokio::process::Command;
 
-use crate::backends::run_tool;
+use crate::backends::{resolve_adb, run_tool};
 use crate::engine::{LaunchConfig, RunningSession, RuntimeEngine, RuntimeKind, RuntimeStatus};
 use crate::error::RuntimeError;
 
@@ -31,7 +31,7 @@ impl RuntimeEngine for WsaBackend {
 
     async fn probe(&self) -> RuntimeStatus {
         let has_client = Self::has_wsa_client();
-        let has_adb = which::which("adb").is_ok();
+        let has_adb = resolve_adb().is_some();
         let running = if has_client && has_adb {
             run_tool("adb", &["connect", WSA_ADB_ENDPOINT])
                 .await

@@ -3,7 +3,7 @@ use std::path::Path;
 use async_trait::async_trait;
 use tokio::process::Command;
 
-use crate::backends::run_tool;
+use crate::backends::{resolve_adb, run_tool};
 use crate::engine::{LaunchConfig, RunningSession, RuntimeEngine, RuntimeKind, RuntimeStatus};
 use crate::error::RuntimeError;
 
@@ -37,7 +37,7 @@ impl RuntimeEngine for AdbScrcpyBackend {
     }
 
     async fn probe(&self) -> RuntimeStatus {
-        let has_adb = which::which("adb").is_ok();
+        let has_adb = resolve_adb().is_some();
         let has_scrcpy = which::which("scrcpy").is_ok();
         let device = if has_adb {
             Self::first_online_device().await
@@ -53,7 +53,9 @@ impl RuntimeEngine for AdbScrcpyBackend {
             (true, false, Some(serial)) => {
                 format!("ADB device {serial} connected (install 'scrcpy' for low-latency video)")
             }
-            (true, _, None) => "ADB ready — connect a USB/Wi-Fi device or emulator".to_string(),
+            (true, _, None) => {
+                "ADB auto-detected — connect an Android phone via USB (USB Debugging) or start an emulator".to_string()
+            }
         };
 
         RuntimeStatus {
