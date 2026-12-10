@@ -1,0 +1,27 @@
+[package]
+name = "aeroapk-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "aeroapk_desktop_lib"
+crate-type = ["rlib"]
+
+[lints]
+workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+aero-apk-parser.workspace = true
+aero-runtime.workspace = true
+aero-core.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"

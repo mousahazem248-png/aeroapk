@@ -1,0 +1,18 @@
+[package]
+name = "aero-apk-parser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+zip.workspace = true
+byteorder.workspace = true
+image.workspace = true
+base64.workspace = true
+sha2.workspace = true
+hex.workspace = true

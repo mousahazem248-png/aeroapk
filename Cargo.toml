@@ -1,0 +1,66 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/aero-apk-parser",
+    "crates/aero-runtime",
+    "crates/aero-core",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+# Async & Concurrency
+tokio = { version = "1.42", features = ["full"] }
+async-trait = "0.1"
+futures = "0.3"
+
+# Error Handling & Observability
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Serialization & Data
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+
+# APK Parsing, Binary Formats & Imaging
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+byteorder = "1.5"
+image = { version = "0.25", default-features = false, features = ["png", "webp", "jpeg"] }
+base64 = "0.22"
+sha2 = "0.10"
+hex = "0.4"
+
+# System & Telemetry
+sysinfo = "0.33"
+directories = "5.0"
+which = "7.0"
+
+# Internal Workspace Crates
+aero-apk-parser = { path = "crates/aero-apk-parser" }
+aero-runtime = { path = "crates/aero-runtime" }
+aero-core = { path = "crates/aero-core" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

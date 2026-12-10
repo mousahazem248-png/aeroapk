@@ -1,0 +1,16 @@
+[package]
+name = "aero-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+tokio.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+which.workspace = true
